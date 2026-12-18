@@ -1,28 +1,28 @@
-import cpc1 from "./assets/cpc.jpeg";
-import cpc2 from "./assets/cpc2.jpg";
-import cpc3 from "./assets/cpc3.jpg";
-import cpc6 from "./assets/cpc6.jpg";
+import cpc1 from "./assets/interests/cpc/cpc.jpeg";
+import cpc2 from "./assets/interests/cpc/cpc2.jpg";
+import cpc3 from "./assets/interests/cpc/cpc3.jpg";
+import cpc6 from "./assets/interests/cpc/cpc6.jpg";
 
-import ctf2 from "./assets/ctf.jpeg";
-import ctf1 from "./assets/ctf1.jpg";
-import ctf4 from "./assets/ctf4.jpg";
-import ctf5 from "./assets/ctf5.jpg";
-import ctf6 from "./assets/ctf6.jpeg";
-import ctf7 from "./assets/ctf7.png";
+import ctf2 from "./assets/interests/ctf/ctf.jpeg";
+import ctf1 from "./assets/interests/ctf/ctf1.jpg";
+import ctf4 from "./assets/interests/ctf/ctf4.jpg";
+import ctf5 from "./assets/interests/ctf/ctf5.jpg";
+import ctf6 from "./assets/interests/ctf/ctf6.jpeg";
+import ctf7 from "./assets/interests/ctf/ctf7.png";
 
-import robotics1 from "./assets/robot.jpeg";
-import robotics2 from "./assets/robotics2.jpg";
-import robotics3 from "./assets/robotics3.jpg";
-import robotics4 from "./assets/robotics4.jpg";
-import robotics5 from "./assets/robotics5.jpg";
-import robotics6 from "./assets/robotics6.jpg";
-import robotics7 from "./assets/robotics7.jpg";
+import robotics1 from "./assets/interests/robotics/robot.jpeg";
+import robotics2 from "./assets/interests/robotics/robotics2.jpg";
+import robotics3 from "./assets/interests/robotics/robotics3.jpg";
+import robotics4 from "./assets/interests/robotics/robotics4.jpg";
+import robotics5 from "./assets/interests/robotics/robotics5.jpg";
+import robotics6 from "./assets/interests/robotics/robotics6.jpg";
+import robotics7 from "./assets/interests/robotics/robotics7.jpg";
 
-import cluedo from './assets/clue.jpg'
-import rise from './assets/rise.png'
-import cheese from './assets/cheese.png'
-import stonks from './assets/stonks.png'
-import { ducky, eje, ezticks, medica, rat, soc, wiz, sniffer2, logo, ensi, robot, sniffer, station, html, css, js, php, mysql, python, cplusplus, arduino, solidworks, express, react, csharp, unity, raspberryPiPico, node, mongo, powershell, visualbasic, flutter, tk, pygame, espressif, sfml, batch, firebase, gemini, proteus, wazuh, hive, cortex, misp, shuffle, opnsense, suricata, azure, docker, next, aws, saif, malak, aziz, gassara, marwane, mrad, marie, safwen, eya } from './Images'
+import cluedo from './assets/projects/clue.jpg'
+import rise from './assets/projects/rise.png'
+import cheese from './assets/projects/cheese.png'
+import stonks from './assets/projects/stonks.png'
+import { ducky, eje, ezticks, medica, rat, soc, wiz, sniffer2, logo, ensi, robot, sniffer, station, html, css, js, php, mysql, python, cplusplus, arduino, solidworks, express, react, csharp, unity, raspberryPiPico, node, mongo, powershell, visualbasic, flutter, tk, pygame, espressif, sfml, batch, firebase, gemini, proteus, wazuh, hive, cortex, misp, shuffle, opnsense, suricata, azure, docker, next, aws, saif, malak, aziz, gassara, marwane, mrad, marie, safwen, eya, icon1, icon2, icon3, icon4, bootstrap, typescript, redux, tailwindcss, figma, canva, photoshop, illustrator, catia, autocad, adobeXD, flask } from './Images'
 
 const people = [
     {
@@ -1315,4 +1315,68 @@ const blogs = [
   ];
 
 
-export { ctf, cpc, robotics, projects, blogs, testimonies };
+const domains = [
+  {
+    id: 1,
+    icon: icon1,
+    title: 'Web & Mobile Development',
+    tools: [html, css, js, typescript, bootstrap, tailwindcss, react, next, redux, express, node, flask, flutter, firebase],
+    description: 'Crafting seamless digital experiences with expertise in frontend and backend technologies.'
+  },
+  {
+    id: 2,
+    icon: icon2,
+    title: 'Game Development',
+    tools: [unity, csharp, cplusplus, python],
+    description: 'Creating immersive 2D worlds that transport players to new realms of excitement.'
+  },
+  {
+    id: 3,
+    icon: icon3,
+    title: 'Graphic Design',
+    tools: [photoshop, illustrator, adobeXD, figma, canva],
+    description: 'Transforming concepts into captivating visuals for logos and prototypes.'
+  },
+  {
+    id: 4,
+    icon: icon4,
+    title: 'Computer Aided Design',
+    tools: [solidworks, autocad, catia],
+    description: 'Crafting detailed mechanical prototypes with precision and innovation.'
+  }
+];
+
+const skills = [
+  {
+    id: 1,
+    icon: icon1,
+    title: 'Frontend Development',
+    desc: 'I like to code things from scratch, and enjoy bringing ideas to life in the browser.',
+    title1: 'Languages I use:',
+    app: ['HTML', 'CSS', 'JavaScript'],
+    title2: 'Frameworks: ',
+    tools: ['React', 'TailwindCSS']
+  },
+  {
+    id: 2,
+    icon: icon2,
+    title: 'Game Development',
+    desc: 'I specialize in transforming concepts into captivating gameplay and immersive experiences.',
+    title1: 'Game genres:',
+    app: ['2D games'],
+    title2: 'Dev Tools: ',
+    tools: ['Unity', 'C++ (SFML)', 'Python (Pygame)']
+  },
+  {
+    id: 3,
+    icon: icon3,
+    title: 'Graphic Design',
+    desc: 'I value simple content structure, clean design patterns, and thoughtful interactions.',
+    title1: 'Things I enjoy designing:',
+    app: ['Logos', 'Websites'],
+    title2: 'Design Tools: ',
+    tools: ['Adobe Photoshop', 'Adobe Illustrator']
+  }
+];
+
+export { ctf, cpc, robotics, projects, blogs, testimonies, domains, skills };

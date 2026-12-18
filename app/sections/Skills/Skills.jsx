@@ -1,7 +1,7 @@
 import { useContext } from 'react'
 import { DarkModeContext } from "../../context/DarkModeContext"
 import Skill from '../../components/Skill/Skill'
-import skills from '../../assets/data';
+import { skills } from '../../data';
 import './Skills.css'
 
 const Skills = () => {

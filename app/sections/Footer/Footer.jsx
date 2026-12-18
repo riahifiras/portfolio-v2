@@ -1,6 +1,6 @@
 import React from 'react'
 import Offer from '../../components/Offer'
-import ContactLinks from '../../components/ContactLinks/ContactLinks'
+import ContactLinks from '../../components/ContactLinks'
 import './Footer.css'
 
 const Footer = () => {

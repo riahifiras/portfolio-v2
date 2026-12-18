@@ -1,6 +1,5 @@
 import { useState, useContext } from 'react';
-import { DarkModeContext } from '../../context/DarkModeContext';
-import './Interest.css'
+import { DarkModeContext } from '../context/DarkModeContext';
 import Image from 'next/image';
 
 const Interest = ({ image, title }) => {

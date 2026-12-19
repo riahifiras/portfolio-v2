@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useContext } from 'react'
+import React, { useEffect, useState, useContext } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
@@ -11,33 +11,32 @@ import { DarkModeContext } from '../context/DarkModeContext'
 
 export default function Testimonials({ settings }) {
     const { darkMode } = useContext(DarkModeContext);
+    const [slidesToShow, setSlidesToShow] = useState(3);
     const testimonies = (settings?.items || [])
         .filter((item) => item.enabled)
         .sort((a, b) => a.sortOrder - b.sortOrder);
 
+    useEffect(() => {
+        const updateSlidesToShow = () => {
+            if (window.innerWidth <= 768) setSlidesToShow(1);
+            else if (window.innerWidth <= 1440) setSlidesToShow(2);
+            else setSlidesToShow(3);
+        };
+
+        updateSlidesToShow();
+        window.addEventListener('resize', updateSlidesToShow);
+        return () => window.removeEventListener('resize', updateSlidesToShow);
+    }, []);
+
     const sliderSettings = {
         dots: false,
         infinite: true,
-        slidesToShow: 3,
+        slidesToShow,
         slidesToScroll: 1,
         autoplay: true,
         autoplaySpeed: 10000,
         pauseOnHover: true,
         arrows: false,
-        responsive: [
-            {
-                breakpoint: 1440,
-                settings: {
-                    slidesToShow: 2,
-                }
-            },
-            {
-                breakpoint: 640,
-                settings: {
-                    slidesToShow: 1,
-                }
-            }
-        ]
     }
 
     return (
@@ -49,7 +48,7 @@ export default function Testimonials({ settings }) {
                 <div
                     className="h-fit mb-32 mt-20"
                 >
-                    <Slider {...sliderSettings}>
+                    <Slider key={slidesToShow} {...sliderSettings}>
                         {testimonies.map((item) => (
                             <TestimonyCard key={item.id} item={item} labels={settings?.labels} />
                         ))}
@@ -72,16 +71,15 @@ function TestimonyCard({ item, labels = {} }) {
     return (
         <div className={`mx-10`}>
             <div className="flex lg:flex-row flex-col items-center lg:items-start gap-8 min-h-[172px] ">
-                <div className="w-32 shrink-0 lg:w-1/3">
-                    <div className="relative h-32 w-32 overflow-hidden rounded-full lg:h-auto lg:w-full lg:aspect-square">
-                        <Image
-                            src={item.person.picture}
-                            alt={item.person.name}
-                            fill
-                            sizes="(min-width: 1024px) 25vw, 128px"
-                            className="object-cover"
-                        />
-                    </div>
+                <div className="lg:w-1/3">
+                    <Image
+                        src={item.person.picture}
+                        alt={item.person.name}
+                        width={320}
+                        height={320}
+                        sizes="(min-width: 1024px) 33vw, 128px"
+                        className="rounded-full flex-shrink-0 h-32 w-32 lg:h-auto lg:w-auto object-cover"
+                    />
                 </div>
                 <div className="flex flex-col h-full items-start gap-2 text-left w-full justify-between">
                     <p className={`${!darkMode ? "text-gray-200" : "text-gray-800"} text-sm`}>

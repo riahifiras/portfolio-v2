@@ -15,7 +15,7 @@ A responsive personal portfolio built with Next.js. The public website is backed
 
 ## Requirements
 
-- Node.js 20.9 or newer
+- Node.js 26.x
 - npm
 - A MongoDB database containing the portfolio settings/content document
 - A Cloudinary account for image uploads and the media library

@@ -118,7 +118,7 @@ export default function MediaField({ value, onChange, inputClassName, allowIconN
               src={value}
               alt="Configured image preview"
               onError={() => setPreviewFailed(true)}
-              className={`shrink-0 rounded-lg bg-black/10 object-contain ${fullWidthMobile ? "h-48 w-full object-cover sm:h-20 sm:w-20" : "h-20 w-20"}`}
+              className={`shrink-0 rounded-lg bg-black/10 object-contain ${fullWidthMobile ? "aspect-square w-full object-cover sm:aspect-auto sm:h-20 sm:w-20" : "h-20 w-20"}`}
             />
           )}
           <button

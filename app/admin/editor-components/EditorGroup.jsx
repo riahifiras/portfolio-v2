@@ -7,9 +7,7 @@ export default function EditorGroup({ title, children, enabled, onEnabledChange 
         <h2 className="min-w-0 text-sm font-semibold sm:text-base">{title}</h2>
         {typeof enabled === "boolean" && onEnabledChange ? (
           <span className="shrink-0"><EnabledSwitch enabled={enabled} label={title} onChange={onEnabledChange} /></span>
-        ) : (
-          <span className="shrink-0 text-[10px] text-white/35 sm:text-xs">Changes save as draft</span>
-        )}
+        ) : null}
       </div>
       {children}
     </section>

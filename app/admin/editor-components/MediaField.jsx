@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Check, Images, LoaderCircle, X } from "lucide-react";
 import { socialIconByName } from "./editor-utils";
 
-export default function MediaField({ value, onChange, inputClassName }) {
+export default function MediaField({ value, onChange, inputClassName, allowIconName = false, fullWidthMobile = false }) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [previewFailed, setPreviewFailed] = useState(false);
@@ -89,7 +89,7 @@ export default function MediaField({ value, onChange, inputClassName }) {
       );
       const result = await uploadResponse.json();
       if (!uploadResponse.ok || typeof result.secure_url !== "string") {
-        throw new Error(result.error?.message || "Cloudinary could not upload this image.");
+        throw new Error(result.error?.message || "Could not upload this image.");
       }
 
       setPreviewFailed(false);
@@ -104,7 +104,7 @@ export default function MediaField({ value, onChange, inputClassName }) {
   return (
     <div className="space-y-2">
       {hasPreview && (
-        <div className="admin-image-preview flex min-w-0 flex-col items-start gap-3 rounded-xl border border-white/10 bg-black/10 p-3 sm:flex-row sm:items-center sm:gap-4">
+        <div className={`admin-image-preview relative flex min-w-0 flex-col items-start gap-3 rounded-xl border border-white/10 bg-black/10 p-3 sm:flex-row sm:items-center sm:gap-4 ${fullWidthMobile ? "w-full" : ""}`}>
           {Icon ? (
             <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-blue-700/10 text-blue-500">
               <Icon size={28} aria-hidden="true" />
@@ -118,20 +118,30 @@ export default function MediaField({ value, onChange, inputClassName }) {
               src={value}
               alt="Configured image preview"
               onError={() => setPreviewFailed(true)}
-              className="h-20 w-20 shrink-0 rounded-lg bg-black/10 object-contain"
+              className={`shrink-0 rounded-lg bg-black/10 object-contain ${fullWidthMobile ? "h-48 w-full object-cover sm:h-20 sm:w-20" : "h-20 w-20"}`}
             />
           )}
-          <span className="w-full min-w-0 break-all text-xs text-white/50 sm:flex-1">{value}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setPreviewFailed(false);
+              onChange("");
+            }}
+            aria-label="Remove selected image"
+            className="absolute right-2 top-2 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white/80 transition hover:border-red-400/50 hover:text-red-300"
+          >
+            <X size={16} aria-hidden="true" />
+          </button>
         </div>
       )}
-      <input
-        value={value}
-        onChange={(event) => {
-          setPreviewFailed(false);
-          onChange(event.target.value);
-        }}
-        className={inputClassName}
-      />
+      {allowIconName && !hasImageSource && (
+        <input
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Icon name"
+          className={inputClassName}
+        />
+      )}
       <div
         className={`admin-dropzone rounded-2xl border border-dashed p-4 text-center transition sm:p-5 ${
           isDragging ? "border-blue-500 bg-blue-500/10" : "border-white/20"
@@ -152,7 +162,6 @@ export default function MediaField({ value, onChange, inputClassName }) {
         }}
       >
         <p className="text-sm font-medium">{uploading ? "Uploading image…" : "Drop an image here"}</p>
-        <p className="mt-1 text-xs text-white/45">or choose a file from your device</p>
         <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
           <label className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-blue-700 px-4 py-2 text-xs font-medium text-blue-700 transition hover:bg-blue-700/10">
             {uploading ? "Uploading…" : "Upload image"}
@@ -176,7 +185,6 @@ export default function MediaField({ value, onChange, inputClassName }) {
             <Images size={15} aria-hidden="true" />
             Choose from library
           </button>
-          <span className="text-[11px] text-white/50">JPG, PNG, WebP, or AVIF · max 8 MB</span>
         </div>
       </div>
       {error && <span role="alert" className="block text-xs text-red-300">{error}</span>}
@@ -190,7 +198,6 @@ export default function MediaField({ value, onChange, inputClassName }) {
               <header className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6 sm:py-4">
                 <div>
                   <h2 id="media-library-title" className="text-base font-semibold sm:text-lg">Media library</h2>
-                  <p className="mt-1 text-xs text-white/45">Choose an image already stored in Cloudinary.</p>
                 </div>
                 <button type="button" onClick={() => setIsLibraryOpen(false)} aria-label="Close media library" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/10 text-white/60 transition hover:border-white/30 hover:text-white">
                   <X size={18} aria-hidden="true" />
@@ -234,7 +241,6 @@ export default function MediaField({ value, onChange, inputClassName }) {
                   <div className="flex min-h-48 flex-col items-center justify-center text-center">
                     <Images size={28} className="text-white/30" aria-hidden="true" />
                     <p className="mt-3 text-sm font-medium text-white/70">Your library is empty</p>
-                    <p className="mt-1 max-w-xs text-xs leading-5 text-white/45">Upload an image and it will be available here for other fields too.</p>
                   </div>
                 ) : null}
                 {loadingLibrary && (

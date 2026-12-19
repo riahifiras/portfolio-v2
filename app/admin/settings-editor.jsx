@@ -43,9 +43,9 @@ const sectionIcons = {
 };
 
 const backgroundModes = [
-  { id: "particles", label: "Animated particles", description: "Keep the floating particle effect.", Icon: Orbit },
-  { id: "image", label: "Image", description: "Use an uploaded image as the backdrop.", Icon: Wallpaper },
-  { id: "none", label: "None", description: "Show no background effect.", Icon: Shapes },
+  { id: "particles", label: "Animated particles", Icon: Orbit },
+  { id: "image", label: "Image", Icon: Wallpaper },
+  { id: "none", label: "None", Icon: Shapes },
 ];
 
 const subscribeToHydration = () => () => {};
@@ -177,7 +177,7 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
               <fieldset>
                 <legend className="mb-2 text-sm text-white/60">Background style</legend>
                 <div className="grid gap-3 sm:grid-cols-3">
-                  {backgroundModes.map(({ id, label, description, Icon }) => {
+                  {backgroundModes.map(({ id, label, Icon }) => {
                     const selected = draft.background.mode === id;
                     return (
                       <button
@@ -198,7 +198,6 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
                         </span>
                         <span className="min-w-0">
                           <span className="block text-sm font-medium text-white/85">{label}</span>
-                          <span className="mt-1 block text-xs leading-5 text-white/45">{description}</span>
                         </span>
                       </button>
                     );
@@ -222,9 +221,6 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
                     value={draft.background.image}
                     onChange={update}
                   />
-                  <p className="text-xs leading-5 text-white/45">
-                    Upload a JPG, PNG, WebP, or AVIF image. It will cover the page behind the content.
-                  </p>
                 </div>
               )}
             </div>
@@ -246,9 +242,6 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
                 </label>
               ))}
             </div>
-            <p className="mt-3 text-xs leading-5 text-white/50">
-              Turning a section off hides it from the public page. Its saved content remains available here.
-            </p>
           </EditorGroup>
         </div>
       );
@@ -572,9 +565,6 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
                 onSave={saveItemEditor}
               />
             )}
-            <div className="admin-note rounded-xl border border-white/10 bg-white/[0.025] p-4 text-xs leading-5 text-white/45">
-              Image fields accept existing local asset paths or Cloudinary HTTPS URLs. Content is saved as a draft until published.
-            </div>
           </div>
         </main>
       </div>

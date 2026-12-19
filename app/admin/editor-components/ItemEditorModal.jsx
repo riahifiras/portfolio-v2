@@ -104,13 +104,11 @@ export default function ItemEditorModal({ title, initialValue, onClose, onSave, 
         <section role="dialog" aria-modal="true" aria-labelledby="item-editor-title" className="admin-modal-surface admin-panel flex max-h-[calc(100dvh-1rem)] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 shadow-2xl sm:max-h-[92vh] sm:rounded-3xl">
           <header className="flex items-start justify-between gap-3 border-b border-white/10 px-4 py-4 sm:gap-4 sm:px-8 sm:py-5">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-500">Content studio</p>
               <h2 id="item-editor-title" className="mt-1 break-words text-lg font-semibold sm:text-xl">
                 {nestedEditor
                   ? `${nestedEditor.mode === "add" ? "Add" : "Edit"} ${singular(nestedEditor.path.at(-1))}`
                   : title}
               </h2>
-              <p className="mt-1 hidden text-sm text-white/45 sm:block">Make the changes here, then save them back to your draft.</p>
             </div>
             <div className="flex shrink-0 items-center gap-2">
               {isEnabled !== null && (

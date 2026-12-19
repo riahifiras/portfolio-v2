@@ -116,9 +116,6 @@ export default function DraftManager({
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="min-w-0">
               <h2 className="text-sm font-semibold text-white">Configurations</h2>
-              <p className="mt-1 text-xs text-white/45">
-                Choose a saved version to edit, or keep the original as a reference.
-              </p>
             </div>
             <button
               type="button"
@@ -171,11 +168,6 @@ export default function DraftManager({
           </div>
 
           <div className="mt-1 flex min-h-9 flex-wrap items-center justify-end gap-2 border-t border-white/[0.07] pt-3">
-            {isFallbackActive && (
-              <p className="mr-auto text-xs text-white/45">
-                This original snapshot is protected. Create a copy to make changes.
-              </p>
-            )}
             <div className="flex items-center gap-2">
               {isFallbackActive ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/20 px-2.5 py-1 text-[11px] font-medium text-amber-100/75">

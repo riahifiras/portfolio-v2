@@ -72,9 +72,6 @@ export default function ConfigurationsPage({ initialDraft, initialDrafts, initia
         <div className="mb-6 max-w-2xl sm:mb-8">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">Workspace</p>
           <h1 className="mt-2 text-2xl font-semibold tracking-tight sm:text-4xl">Choose a configuration</h1>
-          <p className="mt-3 text-sm leading-6 text-white/55">
-            Each configuration is an independent version of your portfolio. Select one to work on, or keep the original snapshot as a read-only reference.
-          </p>
         </div>
 
         <DraftManager

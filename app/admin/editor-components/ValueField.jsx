@@ -52,8 +52,14 @@ export default function ValueField({ label, path, value, onChange, syncSectionVi
   return (
     <label className="block space-y-2 text-sm text-white/60">
       <span>{label}</span>
-      {isMediaField ? (
-        <MediaField value={value} onChange={(nextValue) => onChange(path, nextValue)} inputClassName={inputClassName} />
+      {isMediaField && typeof value === "string" ? (
+        <MediaField
+          value={value}
+          onChange={(nextValue) => onChange(path, nextValue)}
+          inputClassName={inputClassName}
+          allowIconName={path[path.length - 1].toLowerCase() === "icon"}
+          fullWidthMobile={path.join(".") === "person.picture"}
+        />
       ) : isLongText ? (
         <textarea value={value ?? ""} onChange={(event) => onChange(path, event.target.value)} rows={Math.min(12, Math.max(3, Math.ceil(String(value).length / 100)))} className={`${inputClassName} resize-y leading-6`} />
       ) : (

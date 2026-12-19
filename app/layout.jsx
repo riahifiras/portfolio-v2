@@ -2,6 +2,8 @@ import { Analytics } from "@vercel/analytics/react"
 import './index.css'
 import { getPublishedSiteSettings } from "../lib/site-settings"
 
+export const dynamic = "force-dynamic";
+
 const fallbackMetadata = {
   title: "Firas Riahi",
   description: "My handcrafted portfolio",

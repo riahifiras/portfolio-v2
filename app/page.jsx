@@ -1,16 +1,20 @@
-"use client"
-import React from 'react'
-import App from './App.jsx'
-import DarkModeProvider from './context/DarkModeContext.jsx';
-import './index.css'
+import App from "./App";
+import DarkModeProvider from "./context/DarkModeContext";
+import { getPublishedSiteSettings } from "../lib/site-settings";
 
+export const dynamic = "force-dynamic";
 
-export default function Home() {
+const MINIMUM_LOADING_TIME_MS = 1200;
 
+export default async function Home() {
+  const [siteSettings] = await Promise.all([
+    getPublishedSiteSettings(),
+    new Promise((resolve) => setTimeout(resolve, MINIMUM_LOADING_TIME_MS)),
+  ]);
 
   return (
-    <DarkModeProvider>
-      <App />
+    <DarkModeProvider initialMode={siteSettings?.theme.defaultMode}>
+      <App siteSettings={siteSettings} />
     </DarkModeProvider>
   );
 }

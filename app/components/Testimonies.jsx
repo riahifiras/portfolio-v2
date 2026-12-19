@@ -6,14 +6,16 @@ import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { DarkModeContext } from '../context/DarkModeContext'
-import { testimonies } from '../data'
 
 
 
-export default function Testimonials() {
+export default function Testimonials({ settings }) {
     const { darkMode } = useContext(DarkModeContext);
+    const testimonies = (settings?.items || [])
+        .filter((item) => item.enabled)
+        .sort((a, b) => a.sortOrder - b.sortOrder);
 
-    const settings = {
+    const sliderSettings = {
         dots: false,
         infinite: true,
         slidesToShow: 3,
@@ -43,13 +45,13 @@ export default function Testimonials() {
                   <hr className='border-gray-400 rounded-full w-[100%]' />
 
             <div className="mx-auto pt-12">
-                <h1 className={`lg:text-6xl text-5xl text-center font-semibold ${darkMode ? "text-black" : "text-white"}`}>Colleague Testimonies</h1>
+                <h1 className={`lg:text-6xl text-5xl text-center font-semibold ${darkMode ? "text-black" : "text-white"}`}>{settings?.title || "Colleague Testimonies"}</h1>
                 <div
                     className="h-fit mb-32 mt-20"
                 >
-                    <Slider {...settings}>
-                        {testimonies.map((item, index) => (
-                            <TestimonyCard key={index} item={item} />
+                    <Slider {...sliderSettings}>
+                        {testimonies.map((item) => (
+                            <TestimonyCard key={item.id} item={item} labels={settings?.labels} />
                         ))}
                     </Slider>
                 </div>
@@ -58,7 +60,7 @@ export default function Testimonials() {
     )
 }
 
-function TestimonyCard({ item }) {
+function TestimonyCard({ item, labels = {} }) {
     const { darkMode } = useContext(DarkModeContext);
     const [expanded, setExpanded] = useState(false)
     const maxLength = 272
@@ -70,11 +72,13 @@ function TestimonyCard({ item }) {
     return (
         <div className={`mx-10`}>
             <div className="flex lg:flex-row flex-col items-center lg:items-start gap-8 min-h-[172px] ">
-                <div className="lg:w-1/3">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-full lg:h-32 lg:w-32">
                     <Image
                         src={item.person.picture}
                         alt={item.person.name}
-                        className="rounded-full flex-shrink-0 lg:h-auto lg:w-auto h-32 w-32 object-cover"
+                        fill
+                        sizes="(min-width: 1024px) 128px, 112px"
+                        className="object-cover"
                     />
                 </div>
                 <div className="flex flex-col h-full items-start gap-2 text-left w-full justify-between">
@@ -85,7 +89,7 @@ function TestimonyCard({ item }) {
                                 onClick={toggleExpanded}
                                 className="text-blue-500 hover:underline text-sm font-semibold"
                             >
-                                {expanded ? 'See Less' : 'See More'}
+                                {expanded ? (labels.expandLess || 'See Less') : (labels.expandMore || 'See More')}
                             </button>
                         )}
                     </p>
@@ -99,7 +103,7 @@ function TestimonyCard({ item }) {
                             rel="noopener noreferrer"
                             className="text-blue-500 hover:underline text-sm"
                         >
-                            LinkedIn Profile
+                            {labels.profileLink || 'LinkedIn Profile'}
                         </a>
                     </div>
                 </div>

@@ -6,24 +6,20 @@ import Particles, { initParticlesEngine } from "@tsparticles/react";
 import { loadSlim } from "@tsparticles/slim"; // if you are going to use `loadSlim`, install the "@tsparticles/slim" package too.
 // import { loadBasic } from "@tsparticles/basic"; // if you are going to use `loadBasic`, install the "@tsparticles/basic" package too.
 
-const ParticleBackground = () => {
+const ParticleBackground = ({ settings }) => {
   const {darkMode} = useContext(DarkModeContext);
   const [init, setInit] = useState(false);
+  const mode = settings?.mode || "particles";
+  const particleColor = settings?.particleColor || "#2563eb";
 
-  // this should be run only once per application lifetime
   useEffect(() => {
+    if (mode !== "particles") return;
     initParticlesEngine(async (engine) => {
-      // you can initiate the tsParticles instance (engine) here, adding custom shapes or presets
-      // this loads the tsparticles package bundle, it's the easiest method for getting everything ready
-      // starting from v2 you can add only the features you need reducing the bundle size
-      //await loadAll(engine);
-      //await loadFull(engine);
       await loadSlim(engine);
-      //await loadBasic(engine);
     }).then(() => {
       setInit(true);
     });
-  }, [darkMode]);
+  }, [darkMode, mode]);
 
   const particlesLoaded = (container) => {
     // console.log(container);
@@ -52,10 +48,10 @@ const ParticleBackground = () => {
       },
       particles: {
         color: {
-          value: "#2563eb",
+          value: particleColor,
         },
         links: {
-          color: "#2563eb",
+          color: particleColor,
           distance: 150,
           enable: true,
           opacity: 0.5,
@@ -89,8 +85,20 @@ const ParticleBackground = () => {
       },
       detectRetina: true,
     }),
-    [darkMode],
+    [darkMode, particleColor],
   );
+
+  if (mode === "image" && settings?.image) {
+    return (
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-30 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: `url("${settings.image.replaceAll('"', "%22")}")` }}
+      />
+    );
+  }
+
+  if (mode !== "particles") return null;
 
   if (init) {
     return (

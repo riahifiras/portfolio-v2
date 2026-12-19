@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import "../sections/About/About.css";
 
-const Domain = ({ icon, title, tools, description, isActive, onToggle }) => {
+const Domain = ({ icon, title, tools, description, toolsLabel, isActive, onToggle }) => {
   const contentRef = useRef(null);
   const [height, setHeight] = useState("0px");
 
@@ -40,7 +40,7 @@ const Domain = ({ icon, title, tools, description, isActive, onToggle }) => {
         className={`flex justify-between px-10 w-full h-[100px] items-center transition-all duration-300 ease-in-out`}
         onClick={onToggle}
       >
-        <Image src={icon} alt={title} className="h-10 w-auto" loading="lazy"/>
+        <Image src={icon} alt={title} width={48} height={48} className="h-10 w-auto object-contain" loading="lazy"/>
         <h1 className="w-[70%] font-semibold text-xl">{title}</h1>
         <IoIosArrowDown
           className={`text-2xl transition-transform ${
@@ -56,10 +56,10 @@ const Domain = ({ icon, title, tools, description, isActive, onToggle }) => {
         style={{ height }}
       >
         <p className="pb-2 text-sm">{description}</p>
-        <h2 className="pb-2 text-md">Tools I use</h2>
+        <h2 className="pb-2 text-md">{toolsLabel}</h2>
         <div className="pb-4 flex gap-2 w-full flex-wrap">
           {tools.map((pic, index) => (
-            <Image key={index} className="w-6 h-auto" src={pic} alt="" loading="lazy"/>
+            <Image key={index} className="h-6 w-6 object-contain" src={pic} alt="" width={24} height={24} loading="lazy"/>
           ))}
         </div>
       </div>

@@ -3,7 +3,7 @@ import { DarkModeContext } from '../context/DarkModeContext'
 import { RxCross2 } from "react-icons/rx";
 import emailjs from 'emailjs-com';
 
-const ContactPopup = ({ onClose }) => {
+const ContactPopup = ({ onClose, settings }) => {
     const { darkMode } = useContext(DarkModeContext);
     const [status, setStatus] = useState('');
     const popupRef = useRef(null);
@@ -50,7 +50,7 @@ const ContactPopup = ({ onClose }) => {
         emailjs.send('service_pkieo11', 'template_9w799uc', info, 'MGQDOwCQ109cYC9KA')
             .then((result) => {
                 console.log('Email sent successfully:', result.text);
-                showAlert('Email sent successfully!', 'success');
+                showAlert(settings?.successMessage || 'Email sent successfully!', 'success');
                 setInfo({
                     name: '',
                     email: '',
@@ -60,7 +60,7 @@ const ContactPopup = ({ onClose }) => {
             })
             .catch((error) => {
                 console.error('Error sending email:', error.text);
-                showAlert('Failed to send email. Please try again.', 'error');
+                showAlert(settings?.errorMessage || 'Failed to send email. Please try again.', 'error');
             })
             .finally(() => {
                 setIsSending(false);
@@ -71,7 +71,7 @@ const ContactPopup = ({ onClose }) => {
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50">
             <div className={`rounded-lg p-8 w-[90vw] lg:max-w-md ${darkMode ? "text-black bg-[#cbd4d4]" : "text-white bg-[#16181d]"}`} ref={popupRef}>
                 <div className="flex justify-between w-full mb-4">
-                    <p className="text-2xl font-semibold text-blue-700">Contact</p>
+                    <p className="text-2xl font-semibold text-blue-700">{settings?.title || "Contact"}</p>
                     <button
                         className={`relative flex justify-center items-center text-lg font-bold h-8 w-8 rounded-full ${darkMode ? "text-black bg-[#cbd4d4]" : "text-white bg-[#16181d]"}`}
                         onClick={onClose}
@@ -85,7 +85,7 @@ const ContactPopup = ({ onClose }) => {
                         onChange={handleChange}
                         type="text"
                         name="name"
-                        placeholder="Full Name"
+                        placeholder={settings?.namePlaceholder || "Full Name"}
                         className={`flex justify-center items-center p-2 w-full h-11 outline-none rounded-lg border-2 ${darkMode ? "border-[#e5e7eb] bg-white" : "border-gray-700 bg-gray-800"} focus:border-blue-700`}
                         required
                     />
@@ -94,7 +94,7 @@ const ContactPopup = ({ onClose }) => {
                         onChange={handleChange}
                         type="email"
                         name="email"
-                        placeholder="example@gmail.com"
+                        placeholder={settings?.emailPlaceholder || "example@gmail.com"}
                         className={`flex justify-center items-center p-2 w-full h-11 outline-none rounded-lg border-2 ${darkMode ? "border-[#e5e7eb] bg-white" : "border-gray-700 bg-gray-800"} focus:border-blue-700`}
                         required
                     />
@@ -103,7 +103,7 @@ const ContactPopup = ({ onClose }) => {
                         onChange={handleChange}
                         type="text"
                         name="object"
-                        placeholder="Object"
+                        placeholder={settings?.subjectPlaceholder || "Object"}
                         className={`flex justify-center items-center p-2 w-full h-11 outline-none rounded-lg border-2 ${darkMode ? "border-[#e5e7eb] bg-white" : "border-gray-700 bg-gray-800"} focus:border-blue-700`}
                         required
                     />
@@ -111,7 +111,7 @@ const ContactPopup = ({ onClose }) => {
                         value={info.message}
                         onChange={handleChange}
                         name="message"
-                        placeholder="Write message here..."
+                        placeholder={settings?.messagePlaceholder || "Write message here..."}
                         className={`h-[180px] ${darkMode ? "border-[#e5e7eb] bg-white" : "border-gray-700 bg-gray-800"} p-2 w-full outline-none border-2 rounded-lg resize-none focus:border-blue-700`}
                         required
                     ></textarea>
@@ -121,7 +121,7 @@ const ContactPopup = ({ onClose }) => {
                             className={`w-full h-11 text-sm flex justify-center items-center cursor-pointer shadow-md bg-blue-700 text-white rounded-lg hover:bg-blue-600 transition-all duration-300 ${isSending ? 'opacity-50 cursor-not-allowed' : ''}`}
                             disabled={isSending}
                         >
-                            {isSending ? 'Sending...' : 'Send'}
+                            {isSending ? (settings?.sendingLabel || 'Sending...') : (settings?.submitLabel || 'Send')}
                         </button>
                     </div>
                 </form>

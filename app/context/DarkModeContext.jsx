@@ -1,12 +1,12 @@
+"use client";
+
 import { createContext, useState } from 'react';
 
 export const DarkModeContext = createContext();
 
-export default function DarkModeProvider({ children }) {
-  const [darkMode, setDarkMode] = useState(true);
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
+export default function DarkModeProvider({ children, initialMode = "light" }) {
+  const [darkMode, setDarkMode] = useState(initialMode === "light");
+  const toggleDarkMode = () => setDarkMode((currentMode) => !currentMode);
 
   return (
     <div>
@@ -16,4 +16,3 @@ export default function DarkModeProvider({ children }) {
     </div>
   );
 }
-

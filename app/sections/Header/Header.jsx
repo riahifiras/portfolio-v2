@@ -4,7 +4,7 @@ import { FaBars, FaTimes } from 'react-icons/fa';
 import { DarkModeContext } from "../../context/DarkModeContext"
 import DropDownMenu from '../../components/DropDownMenu';
 
-function Header() {
+function Header({ settings, sectionVisibility = {} }) {
   const [isSmall, setIsSmall] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [scrolling, setScrolling] = useState(false);
@@ -51,8 +51,24 @@ function Header() {
   
   const headerStyle = {
     transition: 'background-color 0.1s ease',
-    backgroundColor: showMenu ? "#1f2937" : scrolling ?   darkMode ? "#cbd4d4" : "#16181d" :  'transparent'
+    backgroundColor: showMenu ? "#1f2937" : scrolling
+      ? darkMode
+        ? "var(--site-background-light, #cbd4d4)"
+        : "var(--site-background-dark, #16181d)"
+      : "transparent",
   };
+  const sectionForHref = {
+    "#Home": "hero",
+    "#About": "about",
+    "#Interests": "interests",
+    "#Projects": "projects",
+    "#Blogs": "blogs",
+    "#Contact": "footer",
+  };
+  const navItems = (settings?.navigation || [])
+    .filter((item) => item.enabled && item.href !== "#Skills" && sectionVisibility[sectionForHref[item.href] || "header"] !== false)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
+  const brandLabel = settings?.brandLabel || "Firas.";
 
   if (isSmall) {
 
@@ -65,7 +81,7 @@ function Header() {
           className='lg:text-3xl text-3xl font-bold ml-4 text-blue-700 cursor-pointer'
           onClick={() => (window.location.pathname = '/')}
         >
-          Firas.
+          {brandLabel}
         </h3>
         <button
           onClick={toggleMenu}
@@ -73,7 +89,7 @@ function Header() {
         >{showMenu ? <FaTimes /> : <FaBars />}
 
         </button>
-        <DropDownMenu showMenu={showMenu} toggle={toggleMenu} />
+        <DropDownMenu showMenu={showMenu} toggle={toggleMenu} items={navItems} />
       </div>
     );
   }
@@ -87,9 +103,9 @@ function Header() {
         className='lg:text-4xl text-3xl font-bold ml-40 text-blue-700 cursor-pointer'
         onClick={() => (window.location.pathname = '/')}
       >
-        Firas.
+        {brandLabel}
       </h3>
-      <Navbar />
+      <Navbar items={navItems} />
     </div>
   );
 }

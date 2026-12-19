@@ -5,24 +5,27 @@ import { DarkModeContext } from '../../context/DarkModeContext'
 import ProjectsSlider from '../../components/ProjectsSlider'
 import Project from '../../components/Project'
 import ProjectPopup from '../../components/ProjectPopup'
-import { projects } from '../../data'
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
 
 const PROJECTS_PER_PAGE = 9
 
-export default function Projects() {
-  const categories = ['All', 'Web', 'Mobile', 'Desktop', 'Game dev', 'Embedded systems', 'Cybersecurity']
+export default function Projects({ settings }) {
+  const allCategoryLabel = settings?.allCategoryLabel || "All";
+  const categories = [allCategoryLabel, ...(settings?.categories || [])];
+  const projects = (settings?.items || [])
+    .filter((project) => project.enabled)
+    .sort((a, b) => a.sortOrder - b.sortOrder);
 
   const [isSmall, setIsSmall] = useState(false)
   const [showPopup, setShowPopup] = useState(false)
   const [selectedProject, setSelectedProject] = useState({})
-  const [filter, setFilter] = useState('All')
+  const [filter, setFilter] = useState(allCategoryLabel)
   const [currentPage, setCurrentPage] = useState(1)
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const { darkMode } = useContext(DarkModeContext)
   const dropdownRef = useRef(null)
 
-  const filteredProjects = filter === 'All' 
+  const filteredProjects = filter === allCategoryLabel
     ? projects 
     : projects.filter(project => project.tags.includes(filter))
 
@@ -58,10 +61,6 @@ export default function Projects() {
   }, [])
 
   useEffect(() => {
-    setCurrentPage(1)
-  }, [filter])
-
-  useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
         setIsDropdownOpen(false)
@@ -80,16 +79,17 @@ export default function Projects() {
 
   const handleCategorySelect = (category) => {
     setFilter(category)
+    setCurrentPage(1)
     setIsDropdownOpen(false)
   }
 
   return (
     <div id='Projects' className={`${darkMode ? "bg-[#cbd4d4]" : "bg-[#16181d]"}  flex flex-col lg:text-center text-left items-center lg:min-h-screen -mt-28 lg:gap-10 gap-6 py-10`}>
-      {showPopup && <ProjectPopup info={selectedProject} onClose={closePopup} />}
+      {showPopup && <ProjectPopup info={selectedProject} onClose={closePopup} labels={settings?.popupLabels} />}
       <hr className='border-gray-400 rounded-full w-[90%]' />
 
-      <h1 className={`lg:text-6xl text-5xl font-semibold ${darkMode ? "text-black" : "text-white"}`}>My recent work</h1>
-      <h3 className={`lg:text-xl text-center ${darkMode ? "text-black" : "text-white"}`}>Here are a few projects I&#39;ve worked on. Want to see more? <a className='text-blue-700' href="#Contact">Contact me</a>.</h3>
+      <h1 className={`lg:text-6xl text-5xl font-semibold ${darkMode ? "text-black" : "text-white"}`}>{settings?.title || "My recent work"}</h1>
+      <h3 className={`lg:text-xl text-center ${darkMode ? "text-black" : "text-white"}`}>{settings?.description || "Here are a few projects I've worked on. Want to see more?"} <a className='text-blue-700' href="#Contact">{settings?.contactLabel || "Contact me"}</a>.</h3>
 
       {isSmall ? (
         <div className="relative w-48" ref={dropdownRef}>
@@ -141,9 +141,9 @@ export default function Projects() {
       ) : (
         <>
           <div className="w-[60%] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {paginatedProjects.map((project, index) => (
+            {paginatedProjects.map((project) => (
               <Project
-                key={index}
+                key={project.id}
                 showPopup={showPopup}
                 openPopup={() => openPopup(project)}
                 image={project.image}

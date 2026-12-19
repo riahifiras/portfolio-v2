@@ -4,7 +4,7 @@ import { DarkModeContext } from '../context/DarkModeContext'
 import { RxCross2 } from "react-icons/rx";
 import Link from "next/link";
 
-export default function ProjectPopup({ info, onClose }) {
+export default function ProjectPopup({ info, onClose, labels = {} }) {
     const [isVideo, setIsVideo] = useState(false);
     const [alert, setAlert] = useState({ show: false, message: '' });
     const { darkMode } = useContext(DarkModeContext);
@@ -33,7 +33,7 @@ export default function ProjectPopup({ info, onClose }) {
         if (info.demo) {
             setIsVideo(true);
         } else {
-            showAlert("Demo is not available for this project.");
+            showAlert(labels.missingDemo || "Demo is not available for this project.");
         }
     };
 
@@ -41,7 +41,7 @@ export default function ProjectPopup({ info, onClose }) {
         if (info.url) {
             window.open(info.url, "_blank");
         } else {
-            showAlert("GitHub link is not available for this project.");
+            showAlert(labels.missingRepository || "Source link is not available for this project.");
         }
     };
 
@@ -61,8 +61,8 @@ export default function ProjectPopup({ info, onClose }) {
                     />
                 ) : (
                     <div className="relative h-full">
-                        <Image className="absolute lg:h-[540px] h-full object-cover blur-lg scale-[1.2] lg:rounded-l-lg rounded-t-lg lg:w-[600px] w-full" src={info.image} alt="" loading="lazy" />
-                        <Image className="absolute lg:h-[540px] h-full object-contain lg:rounded-l-lg rounded-t-lg lg:w-[600px] w-full" src={info.image} alt="" loading="lazy" />
+                        <Image className="absolute lg:h-[540px] h-full object-cover blur-lg scale-[1.2] lg:rounded-l-lg rounded-t-lg lg:w-[600px] w-full" src={info.image} alt="" width={600} height={540} sizes="(min-width: 1024px) 600px, 80vw" loading="lazy" />
+                        <Image className="absolute lg:h-[540px] h-full object-contain lg:rounded-l-lg rounded-t-lg lg:w-[600px] w-full" src={info.image} alt="" width={600} height={540} sizes="(min-width: 1024px) 600px, 80vw" loading="lazy" />
                     </div>
                 )}
                 <button
@@ -94,7 +94,7 @@ export default function ProjectPopup({ info, onClose }) {
                     )}
                     {info.technologies.length > 0 && (
                         <div className="">
-                            <p className="text-left font-semibold mb-2">Tech stack:</p>
+                            <p className="text-left font-semibold mb-2">{labels.technologies || "Tech stack:"}</p>
                             <div className="flex gap-4 flex-wrap">
                                 {info.technologies.map((tech, index) => (
                                     <div key={index} className="relative group">
@@ -102,6 +102,8 @@ export default function ProjectPopup({ info, onClose }) {
                                             <Image
                                                 src={tech.icon}
                                                 alt={tech.name}
+                                                width={48}
+                                                height={48}
                                                 className="transition-transform duration-300 transform group-hover:scale-110 lg:h-12 lg:w-12 h-8 w-8"
                                             />
                                         </div>
@@ -115,13 +117,15 @@ export default function ProjectPopup({ info, onClose }) {
                     )}
                     {info.collaborators.length > 0 && (
                         <div>
-                            <p className="text-left font-semibold mb-2">Collaborators:</p>
+                            <p className="text-left font-semibold mb-2">{labels.collaborators || "Collaborators:"}</p>
                             <div className="flex flex-wrap gap-4">
                                 {info.collaborators.map((collaborator, index) => (
                                     <div key={index} className="relative group">
                                         <Image
                                             src={collaborator.picture}
                                             alt={collaborator.name}
+                                            width={64}
+                                            height={64}
                                             className="rounded-full lg:w-16 lg:h-16 w-10 h-10 transition-transform duration-300 transform object-cover group-hover:scale-110"
                                         />
                                         <div className="absolute left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap z-10 w-max">
@@ -140,13 +144,13 @@ export default function ProjectPopup({ info, onClose }) {
                         className="flex-1 px-6 py-3 bg-blue-700 text-white font-semibold rounded-lg shadow-md hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 transition-all duration-300"
                         onClick={handleDemoClick}
                     >
-                        View demo
+                        {labels.viewDemo || "View demo"}
                     </button>
                     <button
                         className="flex-1 px-6 py-3 bg-gray-800 text-white font-semibold rounded-lg shadow-md hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50 transition-all duration-300"
                         onClick={handleGithubClick}
                     >
-                        GitHub
+                        {labels.viewRepository || "View source"}
                     </button>
                 </div>
             </div>

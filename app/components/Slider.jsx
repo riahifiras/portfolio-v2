@@ -51,12 +51,18 @@ function PauseOnHover({ set }) {
                             <Image
                                 src={element.image}
                                 alt="photo"
+                                width={1200}
+                                height={675}
+                                sizes="(min-width: 1024px) 50vw, 90vw"
                                 className={`absolute blur-lg object-cover h-full w-full`}
                                 loading="lazy"
                             />
                             <Image
                                 src={element.image}
                                 alt="photo"
+                                width={1200}
+                                height={675}
+                                sizes="(min-width: 1024px) 50vw, 90vw"
                                 className={`absolute translate-y-1 object-contain h-full w-full`}
                                 loading="lazy"
                             />

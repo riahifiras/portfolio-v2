@@ -11,3 +11,217 @@
 button, a {
     -webkit-tap-highlight-color: transparent; /* For Safari, iOS, and other WebKit-based browsers */
 }
+
+#portfolio-site .bg-blue-700 {
+    background-color: var(--site-accent, #1d4ed8) !important;
+}
+
+#portfolio-site .bg-blue-600,
+#portfolio-site .bg-blue-500,
+#portfolio-site .bg-blue-800 {
+    background-color: var(--site-accent-hover, #2563eb) !important;
+}
+
+#portfolio-site .text-blue-700 {
+    color: var(--site-accent, #1d4ed8) !important;
+}
+
+#portfolio-site .text-blue-400,
+#portfolio-site .text-blue-300,
+#portfolio-site .text-blue-500,
+#portfolio-site .text-blue-600 {
+    color: var(--site-accent, #1d4ed8) !important;
+}
+
+#portfolio-site .hover\:text-blue-700:hover {
+    color: var(--site-accent, #1d4ed8) !important;
+}
+
+#portfolio-site .after\:bg-blue-700::after {
+    background-color: var(--site-accent, #1d4ed8) !important;
+}
+
+#portfolio-site .hover\:bg-blue-600:hover {
+    background-color: var(--site-accent-hover, #2563eb) !important;
+}
+
+#portfolio-site .bg-\[\#cbd4d4\] {
+    background-color: var(--site-background-light, #cbd4d4) !important;
+}
+
+#portfolio-site .bg-\[\#16181d\] {
+    background-color: var(--site-background-dark, #16181d) !important;
+}
+
+#portfolio-site .text-black {
+    color: var(--site-foreground-light, #000000) !important;
+}
+
+#portfolio-site .text-white {
+    color: var(--site-foreground-dark, #ffffff) !important;
+}
+
+.admin-shell {
+    --admin-background-light: #cbd4d4;
+    --admin-background-dark: #16181d;
+    --admin-foreground-light: #000000;
+    --admin-foreground-dark: #ffffff;
+    --admin-accent: #1d4ed8;
+    --admin-accent-hover: #2563eb;
+    --admin-background: var(--admin-background-dark);
+    --admin-input-background: #303640;
+    --admin-panel: #1f2229;
+    --admin-modal-background: #20242c;
+    --admin-modal-muted: rgba(255, 255, 255, 0.62);
+    --admin-card: rgba(0, 0, 0, 0.12);
+    --admin-foreground: var(--admin-foreground-dark);
+    --admin-muted: rgba(255, 255, 255, 0.62);
+    --admin-border: rgba(255, 255, 255, 0.14);
+    background-color: var(--admin-background);
+    color: var(--admin-foreground);
+}
+
+.admin-shell .admin-modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+}
+
+.admin-shell[data-admin-theme="light"] {
+    --admin-background: var(--admin-background-light);
+    --admin-input-background: #ffffff;
+    --admin-panel: rgba(255, 255, 255, 0.72);
+    --admin-modal-background: #f7f9fa;
+    --admin-modal-muted: rgba(0, 0, 0, 0.62);
+    --admin-card: rgba(255, 255, 255, 0.45);
+    --admin-foreground: var(--admin-foreground-light);
+    --admin-muted: rgba(0, 0, 0, 0.62);
+    --admin-border: rgba(0, 0, 0, 0.14);
+}
+
+.admin-shell .admin-sidebar,
+.admin-shell .admin-header,
+.admin-shell .admin-panel,
+.admin-shell .admin-card,
+.admin-shell .admin-note,
+.admin-shell .admin-image-preview {
+    border-color: var(--admin-border);
+}
+
+.admin-shell .admin-sidebar,
+.admin-shell .admin-header {
+    background-color: var(--admin-background);
+}
+
+.admin-shell .admin-section-menu {
+    background-color: #181b22 !important;
+    color: #f8fafc !important;
+    opacity: 1;
+}
+
+.admin-shell .admin-section-menu button:not([aria-current="page"]) {
+    color: rgba(226, 232, 240, 0.82) !important;
+}
+
+.admin-shell .admin-section-menu button:not([aria-current="page"]):hover {
+    color: #f8fafc !important;
+}
+
+.admin-shell .admin-panel {
+    background-color: var(--admin-panel);
+}
+
+.admin-shell .admin-card,
+.admin-shell .admin-image-preview {
+    background-color: var(--admin-card);
+}
+
+.admin-shell .admin-note {
+    background-color: var(--admin-card);
+    color: var(--admin-muted);
+}
+
+.admin-shell .admin-card,
+.admin-shell .admin-panel {
+    color: var(--admin-foreground);
+}
+
+.admin-shell .admin-input {
+    border-color: var(--admin-border);
+    background-color: var(--admin-input-background) !important;
+    color: var(--admin-foreground);
+}
+
+.admin-shell input:not([type="checkbox"]):not([type="color"]),
+.admin-shell textarea,
+.admin-shell select {
+    border-color: var(--admin-border);
+    background-color: var(--admin-input-background) !important;
+    color: var(--admin-foreground);
+}
+
+.admin-shell .admin-modal-content {
+    color: var(--admin-foreground);
+}
+
+.admin-shell .admin-modal-surface {
+    background-color: var(--admin-modal-background);
+    color: var(--admin-foreground);
+}
+
+.admin-shell .admin-modal-surface header,
+.admin-shell .admin-modal-surface footer {
+    border-color: var(--admin-border);
+}
+
+.admin-shell .admin-modal-surface .text-white\/45,
+.admin-shell .admin-modal-surface .text-white\/60,
+.admin-shell .admin-modal-surface .text-white\/55 {
+    color: var(--admin-modal-muted);
+}
+
+.admin-shell .admin-modal-surface input,
+.admin-shell .admin-modal-surface textarea,
+.admin-shell .admin-modal-surface select {
+    background-color: var(--admin-input-background) !important;
+    color: var(--admin-foreground);
+}
+
+.admin-shell [class~="bg-blue-700"] {
+    background-color: var(--admin-accent) !important;
+}
+
+.admin-shell [class~="hover:bg-blue-600"]:hover {
+    background-color: var(--admin-accent-hover) !important;
+}
+
+.admin-shell [class~="text-blue-700"],
+.admin-shell [class~="text-blue-400"],
+.admin-shell [class~="text-blue-300"],
+.admin-shell [class~="text-blue-200"] {
+    color: var(--admin-accent) !important;
+}
+
+.admin-shell[data-admin-theme="light"] [class*="text-white"]:not([class*="bg-blue-"]) {
+    color: var(--admin-foreground) !important;
+}
+
+.admin-shell[data-admin-theme="light"] [class*="border-white"] {
+    border-color: var(--admin-border);
+}
+
+.admin-shell[data-admin-theme="light"] [class*="bg-black"] {
+    background-color: var(--admin-card);
+}
+
+.admin-shell[data-admin-theme="light"] .admin-image-preview img {
+    background-color: var(--admin-card);
+}
+
+@media (max-width: 639px) {
+    .admin-shell input:not([type="checkbox"]):not([type="color"]),
+    .admin-shell textarea,
+    .admin-shell select {
+        min-width: 0;
+        max-width: 100%;
+        font-size: 16px;
+    }
+}

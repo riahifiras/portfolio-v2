@@ -2,12 +2,13 @@ import { useContext } from "react";
 import { DarkModeContext } from "../context/DarkModeContext";
 import { MdOutlineDarkMode, MdOutlineLightMode } from "react-icons/md";
 
-const Navbar = () => {
+const Navbar = ({ items = [] }) => {
     const { darkMode, toggleDarkMode } = useContext(DarkModeContext);
 
-    const handleClick = (e, targetId) => {
+    const handleClick = (e, href) => {
+        if (!href.startsWith("#")) return;
         e.preventDefault();
-        const targetElement = document.getElementById(targetId);
+        const targetElement = document.getElementById(href.slice(1));
         if (targetElement) {
             const yOffset = -80; // Adjust this value to set the offset from the top
             const y = targetElement.getBoundingClientRect().top + window.pageYOffset + yOffset;
@@ -20,12 +21,9 @@ const Navbar = () => {
     return (
         <div>
             <div className='flex items-center mr-40 gap-8 text-[1.4rem] font-semibold'>
-                <a className={navLinkClassName} href="#Home" onClick={(e) => handleClick(e, "Home")}>Home</a>
-                <a className={navLinkClassName} href="#About" onClick={(e) => handleClick(e, "About")}>About</a>
-                <a className={navLinkClassName} href="#Interests" onClick={(e) => handleClick(e, "Interests")}>Interests</a>
-                <a className={navLinkClassName} href="#Projects" onClick={(e) => handleClick(e, "Projects")}>Projects</a>
-                <a className={navLinkClassName} href="#Blogs" onClick={(e) => handleClick(e, "Blogs")}>Blogs</a>
-                <a className={navLinkClassName} href="#Contact" onClick={(e) => handleClick(e, "Contact")}>Contact</a>
+                {items.map((item) => (
+                    <a key={item.id} className={navLinkClassName} href={item.href} onClick={(e) => handleClick(e, item.href)}>{item.label}</a>
+                ))}
                 <button className="flex justify-center items-center text-xl shadow-2xl rounded-full bg-blue-700 h-12 w-12 text-white transition duration-300 ease-in-out relative" onClick={toggleDarkMode}>{darkMode ? <MdOutlineDarkMode/> : <MdOutlineLightMode/>}</button>
             </div>
         </div>

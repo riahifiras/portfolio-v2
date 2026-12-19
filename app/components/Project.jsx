@@ -23,6 +23,9 @@ const Project = ({ showPopup, openPopup, image, url, name }) => {
         <Image 
           src={image}
           alt="project"
+          width={960}
+          height={540}
+          sizes="(min-width: 1024px) 20vw, 80vw"
           className="rounded-xl shadow-lg transition duration-200 cursor-pointer aspect-video object-cover w-full h-auto"
           style={isHovered ? { filter: "contrast(0.7) brightness(0.4)" } : {}}
           loading="lazy"

@@ -1,10 +1,9 @@
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import { blogs } from "../data";
 import Blog from "../Blog";
 
-const BlogSlider = ({ onOpenPopup }) => {
+const BlogSlider = ({ onOpenPopup, blogs }) => {
     var settings = {
         dots: true,
         infinite: true,
@@ -18,9 +17,9 @@ const BlogSlider = ({ onOpenPopup }) => {
     return (
         <div className="slider-container w-full lg:w-[50%]">
             <Slider {...settings}>
-                {blogs.map((blog, index) => {
+                {blogs.map((blog) => {
                     return (
-                        <Blog key={index} post={blog} onOpenPopup={onOpenPopup} />
+                        <Blog key={blog.id} post={blog} onOpenPopup={onOpenPopup} />
                     )
                 })}
             </Slider>

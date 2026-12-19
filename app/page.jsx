@@ -1,5 +1,4 @@
 import App from "./App";
-import DarkModeProvider from "./context/DarkModeContext";
 import { getPublishedSiteSettings } from "../lib/site-settings";
 
 export const dynamic = "force-dynamic";
@@ -12,9 +11,5 @@ export default async function Home() {
     new Promise((resolve) => setTimeout(resolve, MINIMUM_LOADING_TIME_MS)),
   ]);
 
-  return (
-    <DarkModeProvider initialMode={siteSettings?.theme.defaultMode}>
-      <App siteSettings={siteSettings} />
-    </DarkModeProvider>
-  );
+  return <App siteSettings={siteSettings} />;
 }

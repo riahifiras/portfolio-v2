@@ -354,7 +354,7 @@ export default function SettingsEditor({ initialDraft, initialDrafts, initialAct
 
   if (!isHydrated) {
     return (
-      <div className="admin-shell min-h-screen bg-[#111318] text-white" aria-busy="true">
+      <div className="admin-shell min-h-screen bg-[#111318] text-white" data-admin-theme={darkMode ? "light" : "dark"} aria-busy="true">
         <div className="mx-auto flex min-h-screen max-w-[1600px]">
           <aside className="admin-sidebar hidden w-72 shrink-0 border-r border-white/10 bg-[#16181d] p-6 lg:block">
             <Link href="/" className="text-sm font-bold tracking-[0.18em] text-blue-400">FIRAS RIAHI</Link>

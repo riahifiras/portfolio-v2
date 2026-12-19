@@ -4,6 +4,46 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+    --loading-background: #cbd4d4;
+    --loading-foreground: #000000;
+    --loading-muted: rgba(0, 0, 0, 0.55);
+    --loading-accent: #1d4ed8;
+    --loading-accent-soft: rgba(29, 78, 216, 0.1);
+    --loading-accent-border: rgba(29, 78, 216, 0.2);
+}
+
+html[data-site-theme="dark"] {
+    --loading-background: #16181d;
+    --loading-foreground: #ffffff;
+    --loading-muted: rgba(255, 255, 255, 0.55);
+    --loading-accent: #60a5fa;
+    --loading-accent-soft: rgba(96, 165, 250, 0.1);
+    --loading-accent-border: rgba(96, 165, 250, 0.25);
+}
+
+.site-loading-screen {
+    background-color: var(--loading-background);
+    color: var(--loading-foreground);
+}
+
+.site-loading-muted {
+    color: var(--loading-muted);
+}
+
+.site-loading-accent {
+    color: var(--loading-accent);
+}
+
+.site-loading-orbit {
+    border-color: var(--loading-accent-border);
+    background-color: var(--loading-accent-soft);
+}
+
+.site-loading-ping {
+    border-color: var(--loading-accent-border);
+}
+
 *{
     scroll-behavior: smooth;
 }

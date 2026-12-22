@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useContext, useState, useSyncExternalStore } from 'react'
+import React, { useContext, useEffect, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { DarkModeContext } from '../context/DarkModeContext'
+import { scheduleViewportNudges } from '../utils/nudgeViewport'
 
 function subscribeToViewport(callback) {
     window.addEventListener('resize', callback);
@@ -28,6 +29,10 @@ export default function Testimonials({ settings }) {
     const testimonies = (settings?.items || [])
         .filter((item) => item.enabled)
         .sort((a, b) => a.sortOrder - b.sortOrder);
+
+    useEffect(() => {
+        scheduleViewportNudges();
+    }, []);
 
     const sliderSettings = {
         dots: false,

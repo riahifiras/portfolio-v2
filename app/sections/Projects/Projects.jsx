@@ -6,6 +6,7 @@ import ProjectsSlider from '../../components/ProjectsSlider'
 import Project from '../../components/Project'
 import ProjectPopup from '../../components/ProjectPopup'
 import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
+import { scheduleViewportNudges } from '../../utils/nudgeViewport'
 
 const PROJECTS_PER_PAGE = 9
 
@@ -71,6 +72,10 @@ export default function Projects({ settings }) {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
+  }, [])
+
+  useEffect(() => {
+    scheduleViewportNudges();
   }, [])
 
   const toggleDropdown = () => {

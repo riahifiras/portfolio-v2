@@ -14,6 +14,16 @@
     color: #000000;
 }
 
+.portfolio-slider-dark .slick-dots li button:before,
+.portfolio-slider-dark .slick-dots li.slick-active button:before {
+    color: #ffffff;
+}
+
+.portfolio-slider-light .slick-dots li button:before,
+.portfolio-slider-light .slick-dots li.slick-active button:before {
+    color: #000000;
+}
+
 html {
     --loading-background: #cbd4d4;
     --loading-foreground: #000000;

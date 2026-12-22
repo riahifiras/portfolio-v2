@@ -2,8 +2,11 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Blog from "../Blog";
+import { useContext } from "react";
+import { DarkModeContext } from "../context/DarkModeContext";
 
 const BlogSlider = ({ onOpenPopup, blogs }) => {
+    const { darkMode } = useContext(DarkModeContext);
     var settings = {
         dots: true,
         infinite: true,
@@ -15,7 +18,7 @@ const BlogSlider = ({ onOpenPopup, blogs }) => {
         arrows: false
     };
     return (
-        <div className="slider-container w-full lg:w-[50%]">
+        <div className={`slider-container w-full lg:w-[50%] ${darkMode ? "portfolio-slider-light" : "portfolio-slider-dark"}`}>
             <Slider {...settings}>
                 {blogs.map((blog) => {
                     return (

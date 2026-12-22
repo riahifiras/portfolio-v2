@@ -3,13 +3,10 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 import Project from './Project'
-import { useContext } from "react";
-import { DarkModeContext } from "../context/DarkModeContext";
 
 const ProjectsSlider = ({showPopup, openPopup, projects}) => {
-    const { darkMode } = useContext(DarkModeContext);
     var settings = {
-        dots: true,
+        dots: false,
         infinite: true,
         slidesToShow: 1,
         slidesToScroll: 1,
@@ -19,7 +16,7 @@ const ProjectsSlider = ({showPopup, openPopup, projects}) => {
         arrows: false
     };
     return (
-        <div className={`slider-container project-slider w-[90%] lg:w-[50%] ${darkMode ? "project-slider-light" : "project-slider-dark"}`}>
+        <div className="slider-container project-slider w-[90%] lg:w-[50%]">
             <Slider key={projects.map((project) => project.id).join("|")} {...settings}>
                 {projects.map((project, index) => {
                     return(

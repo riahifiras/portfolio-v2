@@ -42,7 +42,7 @@ function PauseOnHover({ set }) {
     }, [set]);
 
     return (
-        <div className="relative slider-container w-[90%] lg:w-[50%]">
+        <div className={`relative slider-container w-[90%] lg:w-[50%] ${darkMode ? "portfolio-slider-light" : "portfolio-slider-dark"}`}>
             <Slider {...settings}>
                 {set.map((element, index) => (
                     <div key={index} className="relative h-full flex w-[80%] justify-between gap-20 items-center ">

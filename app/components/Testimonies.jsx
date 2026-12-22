@@ -82,14 +82,15 @@ function TestimonyCard({ item, labels = {} }) {
         <div className={`mx-10`}>
             <div className="flex lg:flex-row flex-col items-center lg:items-start gap-8 min-h-[172px] ">
                 <div className="lg:w-1/3">
-                    <Image
-                        src={item.person.picture}
-                        alt={item.person.name}
-                        width={320}
-                        height={320}
-                        sizes="(min-width: 1024px) 33vw, 128px"
-                        className="rounded-full flex-shrink-0 h-32 w-32 lg:h-auto lg:w-auto object-cover"
-                    />
+                    <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full">
+                        <Image
+                            src={item.person.picture}
+                            alt={item.person.name}
+                            fill
+                            sizes="128px"
+                            className="object-cover"
+                        />
+                    </div>
                 </div>
                 <div className="flex flex-col h-full items-start gap-2 text-left w-full justify-between">
                     <p className={`${!darkMode ? "text-gray-200" : "text-gray-800"} text-sm`}>

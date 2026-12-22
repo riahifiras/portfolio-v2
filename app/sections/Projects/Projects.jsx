@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useContext, useRef } from 'react'
+import { useState, useEffect, useContext, useRef, useSyncExternalStore } from 'react'
 import { DarkModeContext } from '../../context/DarkModeContext'
 import ProjectsSlider from '../../components/ProjectsSlider'
 import Project from '../../components/Project'
@@ -9,6 +9,19 @@ import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
 
 const PROJECTS_PER_PAGE = 9
 
+function subscribeToMobileViewport(callback) {
+  window.addEventListener('resize', callback);
+  return () => window.removeEventListener('resize', callback);
+}
+
+function getMobileViewport() {
+  return window.innerWidth <= 768;
+}
+
+function getServerMobileViewport() {
+  return false;
+}
+
 export default function Projects({ settings }) {
   const allCategoryLabel = settings?.allCategoryLabel || "All";
   const categories = [allCategoryLabel, ...(settings?.categories || [])];
@@ -16,7 +29,7 @@ export default function Projects({ settings }) {
     .filter((project) => project.enabled)
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
-  const [isSmall, setIsSmall] = useState(false)
+  const isSmall = useSyncExternalStore(subscribeToMobileViewport, getMobileViewport, getServerMobileViewport)
   const [showPopup, setShowPopup] = useState(false)
   const [selectedProject, setSelectedProject] = useState({})
   const [filter, setFilter] = useState(allCategoryLabel)
@@ -46,19 +59,6 @@ export default function Projects({ settings }) {
   const closePopup = () => {
     setShowPopup(false)
   }
-
-  useEffect(() => {
-    const handleResize = () => {
-      const isSmallScreen = window.innerWidth <= 768
-      setIsSmall(isSmallScreen)
-    }
-
-    handleResize()
-    window.addEventListener('resize', handleResize)
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
 
   useEffect(() => {
     const handleClickOutside = (event) => {

@@ -17,7 +17,7 @@ const ProjectsSlider = ({showPopup, openPopup, projects}) => {
     };
     return (
         <div className="slider-container w-[90%] lg:w-[50%]">
-            <Slider {...settings}>
+            <Slider key={projects.map((project) => project.id).join("|")} {...settings}>
                 {projects.map((project, index) => {
                     return(
                         <Project

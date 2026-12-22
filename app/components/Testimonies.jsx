@@ -19,7 +19,7 @@ function getViewportSlides() {
 }
 
 function getServerViewportSlides() {
-    return 3;
+    return 1;
 }
 
 export default function Testimonials({ settings }) {
@@ -38,6 +38,10 @@ export default function Testimonials({ settings }) {
         autoplaySpeed: 10000,
         pauseOnHover: true,
         arrows: false,
+        responsive: [
+            { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            { breakpoint: 768, settings: { slidesToShow: 1 } },
+        ],
     }
 
     return (

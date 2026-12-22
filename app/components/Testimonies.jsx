@@ -1,32 +1,33 @@
 'use client'
 
-import React, { useEffect, useState, useContext } from 'react'
+import React, { useContext, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { DarkModeContext } from '../context/DarkModeContext'
 
+function subscribeToViewport(callback) {
+    window.addEventListener('resize', callback);
+    return () => window.removeEventListener('resize', callback);
+}
 
+function getViewportSlides() {
+    if (window.innerWidth <= 768) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+}
+
+function getServerViewportSlides() {
+    return 3;
+}
 
 export default function Testimonials({ settings }) {
     const { darkMode } = useContext(DarkModeContext);
-    const [slidesToShow, setSlidesToShow] = useState(3);
+    const slidesToShow = useSyncExternalStore(subscribeToViewport, getViewportSlides, getServerViewportSlides);
     const testimonies = (settings?.items || [])
         .filter((item) => item.enabled)
         .sort((a, b) => a.sortOrder - b.sortOrder);
-
-    useEffect(() => {
-        const updateSlidesToShow = () => {
-            if (window.innerWidth <= 768) setSlidesToShow(1);
-            else if (window.innerWidth <= 1440) setSlidesToShow(2);
-            else setSlidesToShow(3);
-        };
-
-        updateSlidesToShow();
-        window.addEventListener('resize', updateSlidesToShow);
-        return () => window.removeEventListener('resize', updateSlidesToShow);
-    }, []);
 
     const sliderSettings = {
         dots: false,

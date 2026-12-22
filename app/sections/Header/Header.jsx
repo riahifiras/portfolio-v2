@@ -85,7 +85,13 @@ function Header({ settings, sectionVisibility = {} }) {
         </h3>
         <button
           onClick={toggleMenu}
-          className={`flex items-center justify-center mr-4 text-xl font-semibold ${showMenu ? "text-white" : "text-black"}`}
+          className={`flex items-center justify-center mr-4 text-xl font-semibold ${
+            showMenu
+              ? "text-white"
+              : darkMode
+                ? "text-black"
+                : "text-white"
+          }`}
         >{showMenu ? <FaTimes /> : <FaBars />}
 
         </button>

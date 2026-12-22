@@ -4,6 +4,16 @@
 @tailwind components;
 @tailwind utilities;
 
+.project-slider-dark .slick-dots li button:before,
+.project-slider-dark .slick-dots li.slick-active button:before {
+    color: #ffffff;
+}
+
+.project-slider-light .slick-dots li button:before,
+.project-slider-light .slick-dots li.slick-active button:before {
+    color: #000000;
+}
+
 html {
     --loading-background: #cbd4d4;
     --loading-foreground: #000000;

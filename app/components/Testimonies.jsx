@@ -1,38 +1,22 @@
 'use client'
 
-import React, { useContext, useState, useSyncExternalStore } from 'react'
+import React, { useContext, useState } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'
 import { DarkModeContext } from '../context/DarkModeContext'
 
-function subscribeToViewport(callback) {
-    window.addEventListener('resize', callback);
-    return () => window.removeEventListener('resize', callback);
-}
-
-function getViewportSlides() {
-    if (window.innerWidth <= 768) return 1;
-    if (window.innerWidth <= 1024) return 2;
-    return 3;
-}
-
-function getServerViewportSlides() {
-    return 1;
-}
-
 export default function Testimonials({ settings }) {
     const { darkMode } = useContext(DarkModeContext);
-    const slidesToShow = useSyncExternalStore(subscribeToViewport, getViewportSlides, getServerViewportSlides);
     const testimonies = (settings?.items || [])
         .filter((item) => item.enabled)
         .sort((a, b) => a.sortOrder - b.sortOrder);
 
-    const sliderSettings = {
+    const desktopSliderSettings = {
         dots: false,
         infinite: true,
-        slidesToShow,
+        slidesToShow: 3,
         slidesToScroll: 1,
         autoplay: true,
         autoplaySpeed: 10000,
@@ -40,8 +24,18 @@ export default function Testimonials({ settings }) {
         arrows: false,
         responsive: [
             { breakpoint: 1024, settings: { slidesToShow: 2 } },
-            { breakpoint: 768, settings: { slidesToShow: 1 } },
         ],
+    }
+
+    const mobileSliderSettings = {
+        dots: false,
+        infinite: true,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 10000,
+        pauseOnHover: true,
+        arrows: false,
     }
 
     return (
@@ -53,11 +47,20 @@ export default function Testimonials({ settings }) {
                 <div
                     className="h-fit mb-32 mt-20"
                 >
-                    <Slider key={slidesToShow} {...sliderSettings}>
-                        {testimonies.map((item) => (
-                            <TestimonyCard key={item.id} item={item} labels={settings?.labels} />
-                        ))}
-                    </Slider>
+                    <div className="md:hidden">
+                        <Slider {...mobileSliderSettings}>
+                            {testimonies.map((item) => (
+                                <TestimonyCard key={item.id} item={item} labels={settings?.labels} />
+                            ))}
+                        </Slider>
+                    </div>
+                    <div className="hidden md:block">
+                        <Slider {...desktopSliderSettings}>
+                            {testimonies.map((item) => (
+                                <TestimonyCard key={item.id} item={item} labels={settings?.labels} />
+                            ))}
+                        </Slider>
+                    </div>
                 </div>
             </div>
         </section>

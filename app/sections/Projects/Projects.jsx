@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useContext, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, useContext, useRef } from 'react'
 import { DarkModeContext } from '../../context/DarkModeContext'
 import ProjectsSlider from '../../components/ProjectsSlider'
 import Project from '../../components/Project'
@@ -9,19 +9,6 @@ import { ChevronLeft, ChevronRight, ChevronDown } from 'lucide-react'
 
 const PROJECTS_PER_PAGE = 9
 
-function subscribeToMobileViewport(callback) {
-  window.addEventListener('resize', callback);
-  return () => window.removeEventListener('resize', callback);
-}
-
-function getMobileViewport() {
-  return window.innerWidth <= 768;
-}
-
-function getServerMobileViewport() {
-  return false;
-}
-
 export default function Projects({ settings }) {
   const allCategoryLabel = settings?.allCategoryLabel || "All";
   const categories = [allCategoryLabel, ...(settings?.categories || [])];
@@ -29,7 +16,6 @@ export default function Projects({ settings }) {
     .filter((project) => project.enabled)
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
-  const isSmall = useSyncExternalStore(subscribeToMobileViewport, getMobileViewport, getServerMobileViewport)
   const [showPopup, setShowPopup] = useState(false)
   const [selectedProject, setSelectedProject] = useState({})
   const [filter, setFilter] = useState(allCategoryLabel)
@@ -91,8 +77,7 @@ export default function Projects({ settings }) {
       <h1 className={`lg:text-6xl text-5xl font-semibold ${darkMode ? "text-black" : "text-white"}`}>{settings?.title || "My recent work"}</h1>
       <h3 className={`lg:text-xl text-center ${darkMode ? "text-black" : "text-white"}`}>{settings?.description || "Here are a few projects I've worked on. Want to see more?"} <a className='text-blue-700' href="#Contact">{settings?.contactLabel || "Contact me"}</a>.</h3>
 
-      {isSmall ? (
-        <div className="relative w-48" ref={dropdownRef}>
+      <div className="relative w-48 md:hidden" ref={dropdownRef}>
           <button
             onClick={toggleDropdown}
             className={`flex items-center justify-between w-full px-4 py-2 text-left bg-gray-800 text-white
@@ -117,9 +102,8 @@ export default function Projects({ settings }) {
               </button>
             ))}
           </div>
-        </div>
-      ) : (
-        <div className="flex flex-wrap justify-center space-x-4 mb-6">
+      </div>
+      <div className="hidden flex-wrap justify-center space-x-4 mb-6 md:flex">
           {categories.map((category) => (
             <button
               key={category}
@@ -133,14 +117,13 @@ export default function Projects({ settings }) {
               {category}
             </button>
           ))}
-        </div>
-      )}
+      </div>
 
-      {isSmall ? (
+      <div className="md:hidden">
         <ProjectsSlider showPopup={showPopup} openPopup={openPopup} projects={filteredProjects} />
-      ) : (
-        <>
-          <div className="w-[60%] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      </div>
+      <div className="hidden md:block w-[60%]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {paginatedProjects.map((project) => (
               <Project
                 key={project.id}
@@ -176,8 +159,7 @@ export default function Projects({ settings }) {
               </button>
             </div>
           )}
-        </>
-      )}
+      </div>
     </div>
   )
 }

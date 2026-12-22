@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useContext, useSyncExternalStore } from 'react'
+import React, { useContext, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Slider from 'react-slick'
 import 'slick-carousel/slick/slick.css'
